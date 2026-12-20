@@ -5,7 +5,7 @@
  */
 import { experiences } from "@/data/experience";
 import { personal } from "@/data/personal";
-import { projects } from "@/data/projects";
+import { projects, type LocalizedText, type Project } from "@/data/projects";
 import { skills } from "@/data/skills";
 import { testimonials } from "@/data/testimonials";
 import { routing, type Locale } from "@/i18n/routing";
@@ -86,6 +86,29 @@ ${loc.description}
 `;
 }
 
+function caseStudyMarkdown(p: Project, l: Locale) {
+  const cs = p.caseStudy;
+  if (!cs) return "";
+  const tx = (v: LocalizedText) => pickStr(l, v.en, v.ar, v.fr);
+  const rows = [
+    ["Role", cs.role],
+    ["Problem", cs.problem],
+    ["Approach", cs.approach],
+    ["Outcome", cs.outcome],
+  ] as const;
+  const metrics = cs.metrics?.length
+    ? `\n${cs.metrics.map((mt) => `- **${mt.value}** ${tx(mt.label)}`).join("\n")}\n`
+    : "";
+  return `## Case study
+${metrics}
+${rows
+  .filter(([, v]) => v)
+  .map(([k, v]) => `**${k}:** ${tx(v!)}`)
+  .join("\n\n")}
+
+`;
+}
+
 export function projectMarkdown(slug: string, l: Locale = "en") {
   const p = projects.find((x) => x.slug === slug);
   if (!p) return null;
@@ -99,7 +122,7 @@ export function projectMarkdown(slug: string, l: Locale = "en") {
 - Timeline: ${p.startDate} — ${p.endDate ?? "present"}
 - Stack: ${p.techStack.join(", ")}${p.liveUrl?.trim() ? `\n- Live site: ${p.liveUrl.trim()}` : ""}${p.githubUrl?.trim() ? `\n- Source: ${p.githubUrl.trim()}` : ""}${p.award ? `\n- Award: ${p.award}` : ""}
 
-## Overview
+${caseStudyMarkdown(p, l)}## Overview
 
 ${loc.body}
 

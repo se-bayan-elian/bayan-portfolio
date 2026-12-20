@@ -4,15 +4,18 @@ import { m, useReducedMotion } from "framer-motion";
 import { FaTelegramPlane } from "react-icons/fa";
 import { personal } from "@/data/personal";
 import { cn } from "@/lib/utils";
+import { useSyncedBounce } from "@/hooks/useSyncedBounce";
 
 export function TelegramFloatButton() {
   const url = personal.social.telegram?.trim();
   const reducedMotion = useReducedMotion();
+  const bounceRef = useSyncedBounce<HTMLAnchorElement>(!reducedMotion);
 
   if (!url) return null;
 
   return (
     <m.a
+      ref={bounceRef}
       href={url}
       target="_blank"
       rel="noopener noreferrer"

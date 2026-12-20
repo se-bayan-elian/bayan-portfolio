@@ -177,6 +177,9 @@
     "powered_by": "Powered by Gemini · Ask about Bayan's work",
     "open": "Open Bezo chat",
     "close": "Close chat",
+    "greeting": "Hi, I'm Bezo! Ask me anything about Bayan's work.",
+    "typing": "Bezo is typing…",
+    "dismiss": "Dismiss",
     "welcome": "Hi! I'm **Bezo** (بيزو) 👋, Bayan's personal AI assistant.\n\nAsk me anything about his projects, skills, experience, education, or how to get in touch!",
     "error_generic": "Connection error. Please try again.",
     "error_quota": "I'm a bit busy right now — please try again in a moment ☕"

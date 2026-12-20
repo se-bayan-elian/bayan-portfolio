@@ -177,6 +177,9 @@
     "powered_by": "Propulsé par Gemini · Parlez des projets de Bayan",
     "open": "Ouvrir le chat Bezo",
     "close": "Fermer le chat",
+    "greeting": "Salut, moi c'est Bezo ! Posez-moi vos questions sur le travail de Bayan.",
+    "typing": "Bezo écrit…",
+    "dismiss": "Fermer",
     "welcome": "Bonjour ! Je suis **Bezo** (بيزو) 👋, l'assistant IA personnel de Bayan Alreqeb.\n\nPosez-moi des questions sur ses projets, compétences, expérience, formation ou comment le contacter !",
     "error_generic": "Erreur de connexion. Veuillez réessayer.",
     "error_quota": "Je suis un peu occupé en ce moment — réessayez dans un instant ☕"

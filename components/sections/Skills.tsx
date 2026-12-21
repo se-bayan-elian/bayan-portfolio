@@ -15,6 +15,7 @@ const MotionLink = m(Link);
 const order: Skill["category"][] = [
   "frontend",
   "backend",
+  "ai",
   "mobile",
   "database",
   "devops",
@@ -22,6 +23,7 @@ const order: Skill["category"][] = [
 ];
 
 function titleCase(cat: string) {
+  if (cat === "ai") return "AI & LLMs";
   return cat.replace("-", " ").replace(/\b\w/g, (c) => c.toUpperCase());
 }
 

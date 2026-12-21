@@ -4,6 +4,7 @@ export type Skill = {
   category:
     | "frontend"
     | "backend"
+    | "ai"
     | "mobile"
     | "database"
     | "devops"
@@ -34,6 +35,12 @@ export const skills: Skill[] = [
   { name: "Stripe", level: 82, category: "backend", yearsOfExperience: 2, featured: false },
   { name: "Paymob", level: 85, category: "backend", yearsOfExperience: 2, featured: false },
   { name: "Resend", level: 85, category: "backend", yearsOfExperience: 1, featured: false },
+  { name: "RAG (Retrieval-Augmented Generation)", level: 82, category: "ai", yearsOfExperience: 1, featured: true },
+  { name: "LLM APIs & Integration", level: 85, category: "ai", yearsOfExperience: 2, featured: false },
+  { name: "Embeddings & Vector Search", level: 80, category: "ai", yearsOfExperience: 1, featured: false },
+  { name: "Prompt Engineering", level: 85, category: "ai", yearsOfExperience: 2, featured: false },
+  { name: "Document Ingestion (PDF / Word / Excel)", level: 78, category: "ai", yearsOfExperience: 1, featured: false },
+  { name: "Streaming AI Chat UX", level: 85, category: "ai", yearsOfExperience: 1, featured: false },
   { name: "React Native", level: 85, category: "mobile", yearsOfExperience: 2, featured: true },
   { name: "NativeWind", level: 80, category: "mobile", yearsOfExperience: 1, featured: false },
   { name: "Push Notifications", level: 80, category: "mobile", yearsOfExperience: 1, featured: false },

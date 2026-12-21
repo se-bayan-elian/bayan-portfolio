@@ -1,7 +1,8 @@
 "use client";
 
 import { m } from "framer-motion";
-import { Quote } from "lucide-react";
+import { Linkedin, Quote } from "lucide-react";
+import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { testimonials, type Testimonial } from "@/data/testimonials";
 import { pickStr } from "@/lib/locale-text";
@@ -68,11 +69,34 @@ function MarqueeRow({ items, locale, reverse = false }: { items: Testimonial[]; 
                 {pickStr(locale, item.quote, item.quoteAr, item.quoteFr)}
               </blockquote>
               <figcaption className="mt-auto flex items-center gap-3 pt-5">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-cta text-xs font-bold text-white">
-                  {initials(item.author)}
-                </span>
+                {item.avatar ? (
+                  <Image
+                    src={item.avatar}
+                    alt=""
+                    width={40}
+                    height={40}
+                    className="h-10 w-10 shrink-0 rounded-full object-cover ring-1 ring-[var(--border)]"
+                  />
+                ) : (
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-cta text-xs font-bold text-white">
+                    {initials(item.author)}
+                  </span>
+                )}
                 <span className="min-w-0">
-                  <span className="block text-sm font-semibold text-[var(--text-primary)]">{item.author}</span>
+                  {item.linkedinUrl ? (
+                    <a
+                      href={item.linkedinUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      tabIndex={copy === 1 ? -1 : undefined}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--text-primary)] hover:text-[var(--accent)]"
+                    >
+                      {item.author}
+                      <Linkedin className="h-3.5 w-3.5 text-[var(--accent)]" aria-label="LinkedIn" />
+                    </a>
+                  ) : (
+                    <span className="block text-sm font-semibold text-[var(--text-primary)]">{item.author}</span>
+                  )}
                   <span className="block truncate text-xs text-[var(--text-muted)]">
                     {item.role} · {item.company}
                   </span>

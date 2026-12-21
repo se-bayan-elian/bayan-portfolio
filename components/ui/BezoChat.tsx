@@ -5,8 +5,10 @@ import { Loader2, Send, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import { useSyncedBounce } from "@/hooks/useSyncedBounce";
+import { BEZO_AVATAR_SRC, BezoAvatar, type BezoMood } from "@/components/ui/BezoAvatar";
 
-const BRAND_LOGO_SRC = "/images/bezo-logo.png";
+const GREETED_KEY = "bezo-greeted";
 
 type Message = {
   id: number;
@@ -33,6 +35,46 @@ export function BezoChat() {
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const nextId = useRef(1);
   const reducedMotion = useReducedMotion();
+  const bounceRef = useSyncedBounce<HTMLButtonElement>(!reducedMotion);
+  const [talking, setTalking] = useState(false);
+  const [greeting, setGreeting] = useState(false);
+  const [laughing, setLaughing] = useState(false);
+  const talkTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const mood: BezoMood = laughing ? "laugh" : loading ? "thinking" : talking ? "talking" : "idle";
+
+  // Greeting bubble: once per browser session, a few seconds after landing.
+  useEffect(() => {
+    if (sessionStorage.getItem(GREETED_KEY)) return;
+    const show = setTimeout(() => {
+      setGreeting(true);
+      sessionStorage.setItem(GREETED_KEY, "1");
+    }, 3500);
+    const hide = setTimeout(() => setGreeting(false), 3500 + 9000);
+    return () => {
+      clearTimeout(show);
+      clearTimeout(hide);
+    };
+  }, []);
+
+  // Bezo laughs for a moment every time the chat is opened.
+  useEffect(() => {
+    if (!open) return;
+    setGreeting(false);
+    setLaughing(true);
+    const done = setTimeout(() => setLaughing(false), 1300);
+    return () => clearTimeout(done);
+  }, [open]);
+
+  useEffect(() => () => {
+    if (talkTimer.current) clearTimeout(talkTimer.current);
+  }, []);
+
+  const startTalking = () => {
+    setTalking(true);
+    if (talkTimer.current) clearTimeout(talkTimer.current);
+    talkTimer.current = setTimeout(() => setTalking(false), 1800);
+  };
 
   const welcome: Message = {
     id: 0,
@@ -116,6 +158,7 @@ export function BezoChat() {
         ...prev,
         { id: nextId.current++, role: "assistant", content: reply },
       ]);
+      startTalking();
     } catch {
       setMessages((prev) => [
         ...prev,
@@ -142,15 +185,16 @@ export function BezoChat() {
     <>
       {/* FAB toggle */}
       <m.button
+        ref={bounceRef}
         onClick={() => setOpen((o) => !o)}
         aria-label={open ? t("close") : t("open")}
         className={cn(
-          "telegram-fab overflow-visible fixed bottom-4 end-4 z-[54] flex h-[3.65rem] w-[3.65rem] items-center justify-center rounded-full bg-[var(--accent)] text-white shadow-[0_12px_40px_-8px_color-mix(in_srgb,var(--accent)_60%,transparent)] outline-none ring-2 ring-white/20 transition-colors hover:bg-[var(--accent-hover)] md:bottom-2 md:end-8",
-          !open && !reducedMotion && "telegram-fab-bounce",
+          "telegram-fab overflow-visible fixed bottom-6 end-4 z-[54] flex h-[3.65rem] w-[3.65rem] items-center justify-center rounded-full bg-[var(--accent)] text-white shadow-[0_12px_40px_-8px_color-mix(in_srgb,var(--accent)_60%,transparent)] outline-none ring-2 ring-white/20 transition-colors hover:bg-[var(--accent-hover)] md:bottom-8 md:end-8",
+          !reducedMotion && "telegram-fab-bounce",
         )}
         whileTap={reducedMotion ? undefined : { scale: 0.94 }}
       >
-        {!open && !reducedMotion ? (
+        {!reducedMotion ? (
           <>
             <span
               className="telegram-fab__pulse pointer-events-none"
@@ -166,13 +210,35 @@ export function BezoChat() {
             />
           </>
         ) : null}
-        <img
-          src={BRAND_LOGO_SRC}
-          alt=""
-          aria-hidden
-          className="h-8 w-8 rounded-full object-cover"
-        />
+        <BezoAvatar size={50} mood={greeting ? "wave" : mood} still className="relative z-[2] ring-2 ring-white/30" />
       </m.button>
+
+      {/* Greeting bubble */}
+      <AnimatePresence>
+        {greeting && !open && (
+          <m.div
+            key="bezo-greeting"
+            initial={{ opacity: 0, y: 10, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 6, scale: 0.95 }}
+            transition={{ type: "spring", stiffness: 380, damping: 26 }}
+            style={{ transformOrigin: "100% 100%" }}
+            className="fixed bottom-[5.9rem] end-4 z-[54] flex max-w-[16rem] items-start gap-2 rounded-2xl rounded-ee-sm border border-[var(--border)] bg-[var(--glass-bg-strong)] py-2.5 pe-2 ps-3.5 text-sm text-[var(--text-primary)] shadow-xl backdrop-blur-xl md:bottom-[6.4rem] md:end-8"
+          >
+            <button type="button" onClick={() => setOpen(true)} className="text-start leading-snug">
+              {t("greeting")}
+            </button>
+            <button
+              type="button"
+              onClick={() => setGreeting(false)}
+              aria-label={t("dismiss")}
+              className="-mt-0.5 shrink-0 rounded-md p-0.5 text-[var(--text-muted)] transition hover:bg-[var(--border)] hover:text-[var(--text-primary)]"
+            >
+              <X className="h-3.5 w-3.5" aria-hidden />
+            </button>
+          </m.div>
+        )}
+      </AnimatePresence>
 
       {/* Chat panel */}
       <AnimatePresence>
@@ -187,31 +253,24 @@ export function BezoChat() {
               "fixed z-[56] flex flex-col overflow-hidden",
               "rounded-3xl border border-[var(--border)] bg-[var(--glass-bg-strong)] shadow-2xl backdrop-blur-2xl",
               // Mobile: full-width, anchored above the FAB (bottom-4 + 3.65rem height ≈ 5rem)
-              "bottom-[5.5rem] end-2 start-2",
+              "bottom-[6rem] end-2 start-2",
               "h-[min(520px,calc(100dvh-8rem))]",
               // Tablet+: fixed width, anchored to end
               "sm:start-auto sm:w-[380px] sm:end-4",
-              "md:bottom-[6rem] md:end-8",
+              "md:bottom-[6.5rem] md:end-8",
             )}
             role="dialog"
             aria-label={`${t("title")} ${t("subtitle")}`}
           >
             {/* Header */}
             <div className="flex shrink-0 items-center gap-3 border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--accent)_10%,var(--glass-bg-strong))] px-4 py-3">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--accent)]">
-                <img
-                  src={BRAND_LOGO_SRC}
-                  alt=""
-                  aria-hidden
-                  className="h-9 w-9 rounded-full object-cover"
-                />
-              </div>
+              <BezoAvatar size={40} mood={mood} />
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-semibold text-[var(--text-primary)]">
                   {t("title")}{" "}
                 </p>
-                <p className="text-xs text-[var(--text-muted)]">
-                  {t("subtitle")}
+                <p className="text-xs text-[var(--text-muted)]" aria-live="polite">
+                  {loading ? t("typing") : t("subtitle")}
                 </p>
               </div>
               <div className="flex shrink-0 items-center gap-1.5">
@@ -234,6 +293,13 @@ export function BezoChat() {
 
             {/* Messages */}
             <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4 text-sm">
+              {messages.length === 0 && (
+                <div className="flex flex-col items-center pb-2 pt-1 text-center">
+                  <BezoAvatar size={76} mood={mood} className="shadow-lg ring-4 ring-[color-mix(in_srgb,var(--accent)_25%,transparent)]" />
+                  <p className="mt-2 text-sm font-semibold text-[var(--text-primary)]">{t("title")}</p>
+                  <p className="text-xs text-[var(--text-muted)]">{t("subtitle")}</p>
+                </div>
+              )}
               {visibleMessages.map((msg) => (
                 <div
                   key={msg.id}
@@ -244,12 +310,7 @@ export function BezoChat() {
                 >
                   {msg.role === "assistant" && (
                     <div className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--accent)]">
-                      <img
-                        src={BRAND_LOGO_SRC}
-                        alt=""
-                        aria-hidden
-                        className="h-6 w-6 rounded-full object-cover"
-                      />
+                      <img src={BEZO_AVATAR_SRC} alt="" aria-hidden className="h-6 w-6 rounded-full object-cover" />
                     </div>
                   )}
                   <div
@@ -269,12 +330,7 @@ export function BezoChat() {
               {loading && (
                 <div className="flex flex-row-reverse items-center gap-2">
                   <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--accent)]">
-                    <img
-                      src={BRAND_LOGO_SRC}
-                      alt=""
-                      aria-hidden
-                      className="h-6 w-6 rounded-full object-cover"
-                    />
+                    <img src={BEZO_AVATAR_SRC} alt="" aria-hidden className="h-6 w-6 rounded-full object-cover" />
                   </div>
                   <div className="flex items-center gap-1.5 rounded-2xl rounded-tl-sm bg-[var(--bg-primary)] px-4 py-3">
                     <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[var(--text-muted)] [animation-delay:0ms]" />

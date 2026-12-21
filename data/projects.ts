@@ -1,3 +1,18 @@
+export type LocalizedText = { en: string; ar: string; fr: string };
+
+/**
+ * Structured case study shown above the overview on the project page.
+ * Keep it factual: what you owned, why it mattered, how you did it, what changed.
+ */
+export type CaseStudy = {
+  role: LocalizedText;
+  problem: LocalizedText;
+  approach: LocalizedText;
+  outcome?: LocalizedText;
+  /** Hard numbers, e.g. { value: "40%", label: { en: "faster checkout", … } }. Only real, verifiable figures. */
+  metrics?: { value: string; label: LocalizedText }[];
+};
+
 export type Project = {
   id: string;
   slug: string;
@@ -24,9 +39,84 @@ export type Project = {
   highlightsAr: string[];
   highlightsFr: string[];
   award?: string;
+  caseStudy?: CaseStudy;
 };
 
 export const projects: Project[] = [
+  {
+    id: "11",
+    slug: "ijabah",
+    title: "Ijabah — AI Knowledge Assistant",
+    titleAr: "إجابة — المساعد الذكي للشركات",
+    titleFr: "Ijabah — Assistant IA de connaissances",
+    description:
+      "RAG-powered assistant for GCC companies — teams upload their documents and ask questions in Arabic or English, getting cited answers from their own knowledge base.",
+    descriptionAr:
+      "مساعد ذكي قائم على RAG لشركات الخليج — ترفع الفرق مستنداتها وتسأل بالعربية أو الإنجليزية، فتحصل على إجابات موثّقة بالمصادر من قاعدة معرفتها الخاصة.",
+    descriptionFr:
+      "Assistant RAG pour les entreprises du Golfe — les équipes importent leurs documents et posent leurs questions en arabe ou en anglais, avec des réponses sourcées issues de leur propre base de connaissances.",
+    longDescription:
+      "Ijabah (ijabah.om) is an AI document-intelligence platform for GCC and MENA businesses — “AI that knows your business.” Companies upload PDFs, Word files, and Excel sheets; Ijabah indexes them into a private knowledge base, and employees chat with it in natural Arabic or English to get precise answers with source citations instead of digging through files.\n\nThe product is built for enterprise use: role-based access (super admin, admin, employee), department isolation so each team only queries its own documents, audit trails, document versioning, streaming responses, voice input with transcription, and a full RTL Arabic experience.\n\nI worked on the retrieval-augmented generation (RAG) side of the platform — turning uploaded business documents into a searchable knowledge base and grounding the assistant's answers in them with citations — alongside the application features around chat, documents, and roles.",
+    longDescriptionAr:
+      "إجابة (ijabah.om) منصة ذكاء اصطناعي لفهم المستندات موجّهة لشركات الخليج والشرق الأوسط — «ذكاء اصطناعي يعرف عملك». ترفع الشركات ملفات PDF و Word و Excel، فتفهرسها إجابة في قاعدة معرفة خاصة، ويتحدث الموظفون معها بالعربية أو الإنجليزية ليحصلوا على إجابات دقيقة مع ذكر المصادر بدلاً من البحث في الملفات.\n\nالمنتج مبني للمؤسسات: صلاحيات حسب الدور (مدير عام، مدير، موظف)، عزل الأقسام بحيث يستعلم كل فريق من مستنداته فقط، سجلات تدقيق، إصدارات للمستندات، ردود متدفقة، إدخال صوتي مع تحويل الكلام لنص، وتجربة عربية كاملة من اليمين لليسار.\n\nعملت على جانب التوليد المعزّز بالاسترجاع (RAG) في المنصة — تحويل مستندات الشركات المرفوعة إلى قاعدة معرفة قابلة للبحث وربط إجابات المساعد بها مع ذكر المصادر — إلى جانب ميزات التطبيق المتعلقة بالمحادثة والمستندات والصلاحيات.",
+    longDescriptionFr:
+      "Ijabah (ijabah.om) est une plateforme IA d'intelligence documentaire pour les entreprises du Golfe et de la région MENA — « une IA qui connaît votre activité ». Les entreprises importent PDF, Word et Excel ; Ijabah les indexe dans une base de connaissances privée, et les employés l'interrogent en arabe ou en anglais pour obtenir des réponses précises et sourcées.\n\nConçu pour l'entreprise : accès par rôle (super admin, admin, employé), isolation par département, journaux d'audit, versions de documents, réponses en streaming, saisie vocale avec transcription et expérience arabe RTL complète.\n\nJ'ai travaillé sur la partie génération augmentée par récupération (RAG) — transformer les documents importés en base de connaissances interrogeable et ancrer les réponses de l'assistant dans ces sources, citations à l'appui — ainsi que sur les fonctionnalités de chat, de documents et de rôles.",
+    // TODO(bayan): confirm role wording, dates, and the exact RAG stack (LLM, embeddings, vector store, chunking) so the case study can name them.
+    caseStudy: {
+      role: {
+        en: "Engineer on the RAG pipeline and the application features around it.",
+        ar: "مهندس على مسار RAG وميزات التطبيق المرتبطة به.",
+        fr: "Ingénieur sur le pipeline RAG et les fonctionnalités applicatives associées.",
+      },
+      problem: {
+        en: "Company knowledge lives in scattered PDFs, Word files and spreadsheets, mostly in Arabic. Staff waste time searching, and a generic chatbot can't be trusted: answers must come from the company's own documents, cite their source, and respect who is allowed to see what.",
+        ar: "معرفة الشركات موزعة على ملفات PDF و Word وجداول بيانات، وأغلبها بالعربية. يضيع الموظفون وقتهم في البحث، ولا يمكن الوثوق بروبوت محادثة عام: يجب أن تأتي الإجابات من مستندات الشركة نفسها، مع ذكر المصدر واحترام صلاحيات الاطلاع.",
+        fr: "Le savoir de l'entreprise est éparpillé dans des PDF, fichiers Word et tableurs, souvent en arabe. Un chatbot générique n'est pas fiable : les réponses doivent venir des documents de l'entreprise, citer leur source et respecter les droits d'accès.",
+      },
+      approach: {
+        en: "Built retrieval-augmented generation over uploaded documents: ingest and index PDF, Word and Excel files into a private knowledge base, retrieve the relevant passages per question within the user's department scope, and generate grounded, cited answers in Arabic or English with streaming output.",
+        ar: "بناء توليد معزّز بالاسترجاع فوق المستندات المرفوعة: استيعاب وفهرسة ملفات PDF و Word و Excel في قاعدة معرفة خاصة، واسترجاع المقاطع المناسبة لكل سؤال ضمن نطاق قسم المستخدم، وتوليد إجابات موثّقة بالمصادر بالعربية أو الإنجليزية مع عرض متدفق.",
+        fr: "Génération augmentée par récupération sur les documents importés : ingestion et indexation des PDF, Word et Excel dans une base privée, récupération des passages pertinents dans le périmètre du département de l'utilisateur, et réponses sourcées en arabe ou en anglais, en streaming.",
+      },
+      outcome: {
+        en: "Teams get answers from their own documents in seconds, with citations they can check, in Arabic or English.",
+        ar: "تحصل الفرق على إجابات من مستنداتها خلال ثوانٍ، مع مصادر يمكن التحقق منها، بالعربية أو الإنجليزية.",
+        fr: "Les équipes obtiennent en quelques secondes des réponses issues de leurs documents, avec des sources vérifiables, en arabe ou en anglais.",
+      },
+      // TODO(bayan): add real numbers, e.g. documents indexed, organizations onboarded, answer latency, retrieval accuracy.
+    },
+    thumbnail: "/projects/ijabah/cover.webp",
+    images: ["/projects/ijabah/cover.webp"],
+    techStack: ["RAG", "LLM", "Embeddings", "Vector Search", "React", "Redux Toolkit", "i18next", "Azure"],
+    category: "ai",
+    featured: true,
+    liveUrl: "https://www.ijabah.om",
+    githubUrl: "",
+    status: "live",
+    startDate: "2025-04",
+    endDate: null,
+    highlights: [
+      "RAG over company documents: PDF, Word, and Excel ingested into a private knowledge base",
+      "Grounded answers with source citations, designed to avoid hallucinations",
+      "Native Arabic and English chat with full RTL layout, built for GCC businesses",
+      "Enterprise controls: role-based access, department isolation, audit trails",
+      "Streaming responses and voice input with transcription",
+    ],
+    highlightsAr: [
+      "RAG فوق مستندات الشركة: استيعاب PDF و Word و Excel في قاعدة معرفة خاصة",
+      "إجابات مرتكزة على المصادر مع ذكرها، لتجنب الهلوسة",
+      "محادثة عربية وإنجليزية مع واجهة RTL كاملة، مصممة لشركات الخليج",
+      "ضوابط مؤسسية: صلاحيات حسب الدور، عزل الأقسام، سجلات تدقيق",
+      "ردود متدفقة وإدخال صوتي مع تحويل الكلام لنص",
+    ],
+    highlightsFr: [
+      "RAG sur les documents de l'entreprise : PDF, Word et Excel dans une base privée",
+      "Réponses ancrées et sourcées, pensées pour éviter les hallucinations",
+      "Chat natif arabe et anglais avec RTL complet, pour les entreprises du Golfe",
+      "Contrôles entreprise : accès par rôle, isolation par département, audit",
+      "Réponses en streaming et saisie vocale avec transcription",
+    ],
+  },
   {
     id: "10",
     slug: "ucas-help-center",
@@ -39,6 +129,30 @@ export const projects: Project[] = [
     longDescription: "The Student Digital Services Center (help.ucas.edu.ps) is the single front door for student support at the University College of Applied Sciences (UCAS). Students write on WhatsApp or Telegram; a Flask webhook bot greets them, verifies their identity against the college's live student-mobile API, walks them through a menu of departments and deanships, and opens a tracked ticket that lands with the right team inside Chatwoot. Staff replies are forwarded back to the student on whichever channel they used last, inactive conversations get reminders, and expired WhatsApp windows are closed automatically.\n\nOn top of the bot I built a full admin portal at /admin. It signs people in with their existing Chatwoot accounts (no separate passwords) and derives five roles — developer, admin, overseer, dean/head and deputy — from Chatwoot team membership, enforced on the server. Admins get a live tickets board that refreshes every 15 seconds, per-department and per-employee statistics (reply rate, time to first reply, stuck tickets by topic), a routing tree that shows exactly which team receives each request, and a visual rules editor with drafts, approval, revision history and a built-in student-conversation simulator to test changes before they go live.\n\nThe interface is Arabic-first and RTL, with light and dark themes, a Ctrl+K command palette, collapsible sidebar and skeleton loaders, all in plain HTML, CSS and JavaScript with no build step. The service runs under Gunicorn and systemd with a CI/CD deploy workflow, ships with a test suite, and is documented with published guides for students, staff and deans.",
     longDescriptionAr: "مركز الخدمات الطلابية الرقمي (help.ucas.edu.ps) هو البوابة الموحدة لدعم الطلاب في الكلية الجامعية للعلوم التطبيقية (UCAS). يكتب الطالب على واتساب أو تيليجرام، فيستقبله بوت Flask، ويتحقق من هويته عبر واجهة الكلية الحية لأرقام الطلاب، ويقوده عبر قائمة الأقسام والعمادات، ثم يفتح تذكرة متابَعة تصل إلى الفريق الصحيح داخل Chatwoot. تُعاد ردود الموظفين للطالب على آخر قناة استخدمها، وتُرسل تذكيرات للمحادثات الخاملة، وتُغلق نوافذ واتساب المنتهية تلقائياً.\n\nبنيت فوق البوت لوحة إدارة كاملة على /admin: تسجيل دخول بحسابات Chatwoot نفسها دون كلمات مرور منفصلة، وخمسة أدوار (مطور، إدارة، نواب الكلية، العمداء ورؤساء الأقسام، النواب) تُستنتج من عضوية فرق Chatwoot وتُفرض من الخادم. توفر اللوحة متابعة حية للتذاكر تتجدد كل 15 ثانية، وإحصائيات لكل قسم وموظف (نسبة الرد، زمن أول رد، التذاكر المتعثرة حسب الموضوع)، وشجرة تحويلات توضح من يستلم كل طلب، ومحرراً مرئياً لقواعد التحويل مع مسودات واعتماد وسجل إصدارات ومحاكي محادثة طالب لاختبار التغييرات قبل تفعيلها.\n\nالواجهة عربية أولاً وباتجاه RTL، مع وضعين فاتح وداكن، وقائمة أوامر Ctrl+K، وشريط جانبي قابل للطي، وهياكل تحميل — كلها HTML وCSS وJavaScript بدون خطوة بناء. تعمل الخدمة عبر Gunicorn وsystemd مع نشر تلقائي CI/CD، ومجموعة اختبارات، وأدلة منشورة للطلاب والموظفين والعمداء.",
     longDescriptionFr: "Le Centre de services numériques étudiants (help.ucas.edu.ps) est la porte d'entrée unique du support étudiant de l'UCAS. Les étudiants écrivent sur WhatsApp ou Telegram ; un bot Flask les accueille, vérifie leur identité via l'API étudiante de l'établissement, les guide dans un menu de départements et de doyennés, puis ouvre un ticket suivi qui arrive à la bonne équipe dans Chatwoot. Les réponses du personnel reviennent à l'étudiant sur son dernier canal, les conversations inactives reçoivent des rappels et les fenêtres WhatsApp expirées sont fermées automatiquement.\n\nAu-dessus du bot, j'ai construit un portail d'administration complet sur /admin : connexion avec les comptes Chatwoot existants (sans mots de passe séparés) et cinq rôles déduits de l'appartenance aux équipes Chatwoot, appliqués côté serveur. On y trouve un suivi des tickets en direct (rafraîchi toutes les 15 secondes), des statistiques par département et par employé, un arbre de routage montrant quelle équipe reçoit chaque demande, et un éditeur visuel des règles avec brouillons, validation, historique et simulateur de conversation étudiante.\n\nL'interface est pensée d'abord en arabe (RTL), avec thèmes clair et sombre, palette Ctrl+K, barre latérale repliable et squelettes de chargement — en HTML, CSS et JavaScript sans étape de build. Le service tourne sous Gunicorn et systemd avec déploiement CI/CD, une suite de tests et des guides publiés pour étudiants, personnel et doyens.",
+    caseStudy: {
+      role: {
+        en: "Sole engineer: designed and built the WhatsApp/Telegram bot, the admin portal, and the deploy pipeline.",
+        ar: "المهندس الوحيد: صممت وبنيت بوت واتساب/تيليجرام، ولوحة الإدارة، ومسار النشر.",
+        fr: "Seul ingénieur : conception et développement du bot WhatsApp/Telegram, du portail d'administration et du pipeline de déploiement.",
+      },
+      problem: {
+        en: "Student requests arrived on WhatsApp and Telegram with no single entry point, no identity check and no reliable way to get each request to the right department or track whether it was answered.",
+        ar: "كانت طلبات الطلاب تصل عبر واتساب وتيليجرام دون نقطة دخول موحدة، ودون تحقق من الهوية، ودون طريقة موثوقة لتوجيه كل طلب إلى القسم المختص أو متابعة الرد عليه.",
+        fr: "Les demandes étudiantes arrivaient sur WhatsApp et Telegram sans point d'entrée unique, sans vérification d'identité et sans moyen fiable de les orienter vers le bon service ni de suivre les réponses.",
+      },
+      approach: {
+        en: "A Flask webhook bot verifies each student against the college's live API, routes them through a department menu and opens a tracked Chatwoot ticket. An admin portal reuses Chatwoot logins, derives five server-enforced roles, and adds live tickets, per-department analytics and a rules editor with approvals, history and a conversation simulator.",
+        ar: "بوت Flask يتحقق من هوية كل طالب عبر واجهة الكلية المباشرة، ويوجهه عبر قائمة الأقسام، ويفتح تذكرة متتبَّعة في Chatwoot. لوحة إدارة تعتمد حسابات Chatwoot نفسها، وتستنتج خمسة أدوار مفروضة من الخادم، وتضيف تذاكر لحظية وإحصائيات لكل قسم ومحرر قواعد مع موافقات وسجل تعديلات ومحاكي محادثات.",
+        fr: "Un bot Flask vérifie chaque étudiant via l'API de l'établissement, l'oriente dans un menu de services et ouvre un ticket suivi dans Chatwoot. Le portail admin réutilise les comptes Chatwoot, dérive cinq rôles contrôlés côté serveur et ajoute tickets en direct, statistiques par service et éditeur de règles avec validation, historique et simulateur de conversation.",
+      },
+      outcome: {
+        en: "Live at help.ucas.edu.ps as the college's single front door for student support, with a test suite, CI/CD deploys and published guides for students, staff and deans.",
+        ar: "يعمل مباشرة على help.ucas.edu.ps كبوابة موحدة لدعم الطلاب في الكلية، مع مجموعة اختبارات ونشر CI/CD وأدلة منشورة للطلاب والموظفين والعمداء.",
+        fr: "En production sur help.ucas.edu.ps comme point d'entrée unique du support étudiant, avec suite de tests, déploiement CI/CD et guides publiés pour étudiants, personnel et doyens.",
+      },
+      // TODO(bayan): add real numbers, e.g. students served, tickets/month, median time to first reply.
+      // metrics: [{ value: "…", label: { en: "…", ar: "…", fr: "…" } }],
+    },
     thumbnail: "/projects/ucas-help-center/admin-home.webp",
     images: [
       "/projects/ucas-help-center/admin-home.webp",
@@ -282,6 +396,30 @@ export const projects: Project[] = [
       "منصة قادر (qader.com) تقدّم نفسها كرفيق للاختبارات والتعلّم: منظومة تعليمية يتفاعل فيها الطلاب مع محتوى منظم واختبارات ورؤى أداء.\n\nعملت كمطوّر واجهات Next.js على المنصة الإنتاجية الرئيسية: تثبيت أجزاء واسعة من الواجهة القديمة، إصلاح أعطال حرجة في الإنتاج، وإعادة هيكلة لسهولة الصيانة. ساهمت في دردشة جماعية فورية لمجتمعات دراسية وتداول، وبناء وتحسين مسارات التقييم، ودعم دمج تحليل الدرجات بمساعدة الذكاء الاصطناعي ليتلقى المعلّمون ملاحظات أسرع أوضح.\n\nركّز العمل على الأداء والاستقرار وجودة تجربة المستخدم على واجهة SaaS مزدحمة.",
     longDescriptionFr:
       "Qader (qader.com) se présente comme un compagnon pour les évaluations et l'apprentissage : un écosystème où les étudiants accèdent à du contenu structuré, des tests et des indicateurs de performance.\n\nJ'ai travaillé en Next.js sur la plateforme de production : stabilisation de larges zones héritées, correction de bugs critiques et refactorisation pour la maintenabilité. J'ai contribué au chat de groupe temps réel (communautés d'étude et de trading), aux modules d'évaluation et à l'intégration d'analyses de scores assistées par l'IA pour des retours plus rapides aux enseignants.\n\nPriorité à la performance, la résilience et l'UX sur une SaaS à fort trafic.",
+    caseStudy: {
+      role: {
+        en: "Next.js frontend developer on the main production platform.",
+        ar: "مطور واجهات Next.js على المنصة الإنتاجية الرئيسية.",
+        fr: "Développeur frontend Next.js sur la plateforme de production principale.",
+      },
+      problem: {
+        en: "A high-traffic learning and assessment SaaS with large legacy areas of UI that were producing critical production bugs and slowing down new feature work.",
+        ar: "منصة SaaS للتعلم والاختبارات ذات حركة مرور عالية، فيها أجزاء قديمة كبيرة من الواجهة تسبب أعطالاً حرجة في الإنتاج وتبطئ تطوير الميزات الجديدة.",
+        fr: "Une SaaS d'apprentissage et d'évaluation à fort trafic, avec de larges zones d'interface héritées qui causaient des bugs critiques en production et ralentissaient les nouvelles fonctionnalités.",
+      },
+      approach: {
+        en: "Stabilized and refactored legacy screens for maintainability, fixed critical production bugs, built and improved assessment flows, contributed to the real-time group chat, and integrated AI-assisted score analysis.",
+        ar: "ثبّت وأعدت هيكلة الشاشات القديمة لتسهيل صيانتها، وأصلحت أعطالاً حرجة في الإنتاج، وبنيت وحسّنت مسارات الاختبارات، وساهمت في الدردشة الجماعية الفورية، ودمجت تحليل الدرجات بمساعدة الذكاء الاصطناعي.",
+        fr: "Stabilisation et refactorisation des écrans hérités, correction de bugs critiques en production, création et amélioration des parcours d'évaluation, contribution au chat de groupe temps réel et intégration de l'analyse de scores assistée par IA.",
+      },
+      outcome: {
+        en: "Educators get faster, clearer feedback from AI score analysis, and the frontend is more stable and easier to extend.",
+        ar: "يحصل المعلمون على ملاحظات أسرع وأوضح من تحليل الدرجات بالذكاء الاصطناعي، وأصبحت الواجهة أكثر استقراراً وأسهل في التطوير.",
+        fr: "Les enseignants obtiennent des retours plus rapides et plus clairs grâce à l'analyse IA, et le frontend est plus stable et plus simple à faire évoluer.",
+      },
+      // TODO(bayan): add real numbers, e.g. bugs closed, Lighthouse/LCP before → after, daily active students.
+      // metrics: [{ value: "…", label: { en: "…", ar: "…", fr: "…" } }],
+    },
     thumbnail: "/projects/qader-platform/cover.webp",
     images: [
       "/projects/qader-platform/cover.webp",
@@ -348,6 +486,30 @@ export const projects: Project[] = [
       "جمعة (jmaa.sa) سوق سعودي للشراء الجماعي: يتجمّع المشترون على نفس المنتج ليحصل الجميع على سعر أقل عند اكتمال المجموعة — بشعار «اشترِ معاً ووفّر أكثر». المتجر يعرض إلكترونيات وغيرها مع مقارنة واضحة بين السعر العادي وسعر جمعة ورسائل تقسيط تمارا.\n\nعلى الصعيد التقني ساهمت عبر خدمات NestJS وواجهة Next.js: تكاملات دفع (منها NowLater وPaymob وAmwal Tech)، إعادة هيكلة، وإصلاح أعطال حرجة للحفاظ على موثوقية الدفع ومسارات المجموعة على نطاق واسع.",
     longDescriptionFr:
       "Jmaa (jmaa.sa) est une place de marché d'achat groupé : les acheteurs se regroupent sur un même produit pour obtenir un prix de groupe une fois le quota atteint — « Achetez ensemble. Économisez plus. » Le site met en avant l'électronique avec prix normal vs prix groupe et mentions Tamara.\n\nCôté technique : contributions NestJS et Next.js, intégrations paiement (NowLater, Paymob, Amwal Tech), refactorisations et corrections pour fiabiliser checkout et flux de groupe.",
+    caseStudy: {
+      role: {
+        en: "Full-stack developer across the NestJS services and the Next.js storefront.",
+        ar: "مطور full-stack على خدمات NestJS وواجهة المتجر بـ Next.js.",
+        fr: "Développeur full-stack sur les services NestJS et la boutique Next.js.",
+      },
+      problem: {
+        en: "Group buying only works if checkout and group flows are dependable: shoppers commit money to a pool, and payments come through several local gateways and installment providers.",
+        ar: "لا ينجح الشراء الجماعي إلا إذا كانت عمليات الدفع ومسارات المجموعات موثوقة: المتسوقون يلتزمون بالدفع ضمن مجموعة، والمدفوعات تمر عبر عدة بوابات محلية ومزودي تقسيط.",
+        fr: "L'achat groupé ne fonctionne que si le paiement et les parcours de groupe sont fiables : les acheteurs s'engagent dans un groupe, et les paiements passent par plusieurs passerelles locales et solutions de paiement fractionné.",
+      },
+      approach: {
+        en: "Integrated NowLater, Paymob and Amwal Tech payments, refactored the services behind checkout and group flows, and fixed critical production bugs.",
+        ar: "دمجت مدفوعات NowLater و Paymob و Amwal Tech، وأعدت هيكلة الخدمات الخاصة بالدفع ومسارات المجموعات، وأصلحت أعطالاً حرجة في الإنتاج.",
+        fr: "Intégration des paiements NowLater, Paymob et Amwal Tech, refactorisation des services derrière le paiement et les parcours de groupe, et correction de bugs critiques en production.",
+      },
+      outcome: {
+        en: "More payment options for Saudi shoppers and more reliable checkout and group flows on jmaa.sa.",
+        ar: "خيارات دفع أكثر للمتسوقين في السعودية، ومسارات دفع ومجموعات أكثر موثوقية على jmaa.sa.",
+        fr: "Plus d'options de paiement pour les acheteurs saoudiens et des parcours de paiement et de groupe plus fiables sur jmaa.sa.",
+      },
+      // TODO(bayan): add real numbers, e.g. gateways shipped, checkout error rate before → after, orders/month.
+      // metrics: [{ value: "3", label: { en: "payment gateways integrated", ar: "بوابات دفع مدمجة", fr: "passerelles de paiement intégrées" } }],
+    },
     thumbnail: "/projects/jmaa-store/cover.webp",
     images: [
       "/projects/jmaa-store/cover.webp"],

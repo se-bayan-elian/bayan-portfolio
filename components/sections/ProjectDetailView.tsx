@@ -12,7 +12,11 @@ import {
   Layers,
   MessageCircle,
   Sparkles,
+  Target,
+  TrendingUp,
   Trophy,
+  UserRound,
+  Wrench,
   Zap,
 } from "lucide-react";
 import Image from "next/image";
@@ -23,6 +27,7 @@ import { ProjectImageGallery } from "@/components/projects/ProjectImageGallery";
 import { LivePreviewFrame } from "@/components/projects/LivePreviewFrame";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { projectLocalized } from "@/lib/project-localize";
+import { pickStr } from "@/lib/locale-text";
 import { Link } from "@/navigation";
 import { cn } from "@/lib/utils";
 import type { Locale } from "@/i18n/routing";
@@ -59,6 +64,7 @@ export function ProjectDetailView({ project, title, description, body, highlight
   const canPreview = Boolean(embeddable && liveHref);
   const [mode, setMode] = useState<"live" | "shot">(canPreview ? "live" : "shot");
   const galleryImages = project.images ?? [];
+  const caseStudy = project.caseStudy;
   const paragraphs = body
     .split(/\n{2,}/)
     .map((p) => p.trim())
@@ -252,6 +258,64 @@ export function ProjectDetailView({ project, title, description, body, highlight
       {/* ── Story + sticky sidebar ───────────────────────────── */}
       <div className="mx-auto mt-16 grid max-w-6xl gap-12 px-4 md:px-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0 space-y-14">
+          {caseStudy ? (
+            <section>
+              <h2 className="section-heading text-2xl font-semibold tracking-tight text-[var(--text-primary)] md:text-3xl">
+                {t("case_study_heading")}
+              </h2>
+              {caseStudy.metrics && caseStudy.metrics.length > 0 ? (
+                <dl className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
+                  {caseStudy.metrics.map((metric, i) => (
+                    <m.div
+                      key={metric.value + i}
+                      initial={{ opacity: 0, y: 14 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.45, delay: i * 0.06, ease }}
+                      className="card-surface flex flex-col-reverse justify-end rounded-3xl p-5"
+                    >
+                      <dd className="text-gradient-hero text-3xl font-bold tabular-nums md:text-4xl" dir="ltr">
+                        {metric.value}
+                      </dd>
+                      <dt className="mt-1 text-sm text-[var(--text-secondary)]">
+                        {pickStr(locale, metric.label.en, metric.label.ar, metric.label.fr)}
+                      </dt>
+                    </m.div>
+                  ))}
+                </dl>
+              ) : null}
+              <div className="mt-8 grid gap-4 sm:grid-cols-2">
+                {(
+                  [
+                    { key: "case_role", text: caseStudy.role, Icon: UserRound },
+                    { key: "case_problem", text: caseStudy.problem, Icon: Target },
+                    { key: "case_approach", text: caseStudy.approach, Icon: Wrench },
+                    { key: "case_outcome", text: caseStudy.outcome, Icon: TrendingUp },
+                  ] as const
+                )
+                  .filter((row) => row.text)
+                  .map(({ key, text, Icon }, i) => (
+                    <m.div
+                      key={key}
+                      initial={{ opacity: 0, y: 18 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, margin: "-6% 0px" }}
+                      transition={{ duration: 0.5, delay: (i % 2) * 0.08, ease }}
+                      className="card-surface card-surface-glow rounded-3xl p-6"
+                    >
+                      <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                        <Icon className="h-4 w-4 text-[var(--accent)]" aria-hidden />
+                        {t(key)}
+                      </h3>
+                      <p className="mt-3 text-pretty leading-relaxed text-[var(--text-primary)] md:text-[0.98rem]">
+                        {pickStr(locale, text!.en, text!.ar, text!.fr)}
+                      </p>
+                    </m.div>
+                  ))}
+              </div>
+            </section>
+          ) : null}
+
           <section>
             <h2 className="section-heading text-2xl font-semibold tracking-tight text-[var(--text-primary)] md:text-3xl">
               {t("overview")}

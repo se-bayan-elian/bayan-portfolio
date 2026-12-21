@@ -9,7 +9,7 @@ import {
   useTransform,
   type MotionValue,
 } from "framer-motion";
-import { Cloud, Database, Layout, Server, Smartphone, Wrench } from "lucide-react";
+import { Cloud, Database, Layout, Server, Smartphone, Sparkles, Wrench } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 import { skills, type Skill } from "@/data/skills";
@@ -19,6 +19,7 @@ import { cn } from "@/lib/utils";
 const CATS: { id: Skill["category"]; Icon: typeof Layout }[] = [
   { id: "frontend", Icon: Layout },
   { id: "backend", Icon: Server },
+  { id: "ai", Icon: Sparkles },
   { id: "mobile", Icon: Smartphone },
   { id: "database", Icon: Database },
   { id: "devops", Icon: Cloud },

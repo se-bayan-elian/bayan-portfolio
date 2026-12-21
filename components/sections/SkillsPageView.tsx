@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, LayoutGroup, m, useInView, useReducedMotion } from "framer-motion";
-import { Cloud, Database, Layout, LayoutGrid, Server, Smartphone, Wrench } from "lucide-react";
+import { Cloud, Database, Layout, LayoutGrid, Server, Smartphone, Sparkles, Wrench } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useMemo, useRef, useState } from "react";
@@ -15,6 +15,7 @@ type Cat = Skill["category"];
 const CATS: { id: Cat; Icon: LucideIcon }[] = [
   { id: "frontend", Icon: Layout },
   { id: "backend", Icon: Server },
+  { id: "ai", Icon: Sparkles },
   { id: "mobile", Icon: Smartphone },
   { id: "database", Icon: Database },
   { id: "devops", Icon: Cloud },

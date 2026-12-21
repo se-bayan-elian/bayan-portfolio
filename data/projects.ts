@@ -44,6 +44,80 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: "11",
+    slug: "ijabah",
+    title: "Ijabah — AI Knowledge Assistant",
+    titleAr: "إجابة — المساعد الذكي للشركات",
+    titleFr: "Ijabah — Assistant IA de connaissances",
+    description:
+      "RAG-powered assistant for GCC companies — teams upload their documents and ask questions in Arabic or English, getting cited answers from their own knowledge base.",
+    descriptionAr:
+      "مساعد ذكي قائم على RAG لشركات الخليج — ترفع الفرق مستنداتها وتسأل بالعربية أو الإنجليزية، فتحصل على إجابات موثّقة بالمصادر من قاعدة معرفتها الخاصة.",
+    descriptionFr:
+      "Assistant RAG pour les entreprises du Golfe — les équipes importent leurs documents et posent leurs questions en arabe ou en anglais, avec des réponses sourcées issues de leur propre base de connaissances.",
+    longDescription:
+      "Ijabah (ijabah.om) is an AI document-intelligence platform for GCC and MENA businesses — “AI that knows your business.” Companies upload PDFs, Word files, and Excel sheets; Ijabah indexes them into a private knowledge base, and employees chat with it in natural Arabic or English to get precise answers with source citations instead of digging through files.\n\nThe product is built for enterprise use: role-based access (super admin, admin, employee), department isolation so each team only queries its own documents, audit trails, document versioning, streaming responses, voice input with transcription, and a full RTL Arabic experience.\n\nI worked on the retrieval-augmented generation (RAG) side of the platform — turning uploaded business documents into a searchable knowledge base and grounding the assistant's answers in them with citations — alongside the application features around chat, documents, and roles.",
+    longDescriptionAr:
+      "إجابة (ijabah.om) منصة ذكاء اصطناعي لفهم المستندات موجّهة لشركات الخليج والشرق الأوسط — «ذكاء اصطناعي يعرف عملك». ترفع الشركات ملفات PDF و Word و Excel، فتفهرسها إجابة في قاعدة معرفة خاصة، ويتحدث الموظفون معها بالعربية أو الإنجليزية ليحصلوا على إجابات دقيقة مع ذكر المصادر بدلاً من البحث في الملفات.\n\nالمنتج مبني للمؤسسات: صلاحيات حسب الدور (مدير عام، مدير، موظف)، عزل الأقسام بحيث يستعلم كل فريق من مستنداته فقط، سجلات تدقيق، إصدارات للمستندات، ردود متدفقة، إدخال صوتي مع تحويل الكلام لنص، وتجربة عربية كاملة من اليمين لليسار.\n\nعملت على جانب التوليد المعزّز بالاسترجاع (RAG) في المنصة — تحويل مستندات الشركات المرفوعة إلى قاعدة معرفة قابلة للبحث وربط إجابات المساعد بها مع ذكر المصادر — إلى جانب ميزات التطبيق المتعلقة بالمحادثة والمستندات والصلاحيات.",
+    longDescriptionFr:
+      "Ijabah (ijabah.om) est une plateforme IA d'intelligence documentaire pour les entreprises du Golfe et de la région MENA — « une IA qui connaît votre activité ». Les entreprises importent PDF, Word et Excel ; Ijabah les indexe dans une base de connaissances privée, et les employés l'interrogent en arabe ou en anglais pour obtenir des réponses précises et sourcées.\n\nConçu pour l'entreprise : accès par rôle (super admin, admin, employé), isolation par département, journaux d'audit, versions de documents, réponses en streaming, saisie vocale avec transcription et expérience arabe RTL complète.\n\nJ'ai travaillé sur la partie génération augmentée par récupération (RAG) — transformer les documents importés en base de connaissances interrogeable et ancrer les réponses de l'assistant dans ces sources, citations à l'appui — ainsi que sur les fonctionnalités de chat, de documents et de rôles.",
+    // TODO(bayan): confirm role wording, dates, and the exact RAG stack (LLM, embeddings, vector store, chunking) so the case study can name them.
+    caseStudy: {
+      role: {
+        en: "Engineer on the RAG pipeline and the application features around it.",
+        ar: "مهندس على مسار RAG وميزات التطبيق المرتبطة به.",
+        fr: "Ingénieur sur le pipeline RAG et les fonctionnalités applicatives associées.",
+      },
+      problem: {
+        en: "Company knowledge lives in scattered PDFs, Word files and spreadsheets, mostly in Arabic. Staff waste time searching, and a generic chatbot can't be trusted: answers must come from the company's own documents, cite their source, and respect who is allowed to see what.",
+        ar: "معرفة الشركات موزعة على ملفات PDF و Word وجداول بيانات، وأغلبها بالعربية. يضيع الموظفون وقتهم في البحث، ولا يمكن الوثوق بروبوت محادثة عام: يجب أن تأتي الإجابات من مستندات الشركة نفسها، مع ذكر المصدر واحترام صلاحيات الاطلاع.",
+        fr: "Le savoir de l'entreprise est éparpillé dans des PDF, fichiers Word et tableurs, souvent en arabe. Un chatbot générique n'est pas fiable : les réponses doivent venir des documents de l'entreprise, citer leur source et respecter les droits d'accès.",
+      },
+      approach: {
+        en: "Built retrieval-augmented generation over uploaded documents: ingest and index PDF, Word and Excel files into a private knowledge base, retrieve the relevant passages per question within the user's department scope, and generate grounded, cited answers in Arabic or English with streaming output.",
+        ar: "بناء توليد معزّز بالاسترجاع فوق المستندات المرفوعة: استيعاب وفهرسة ملفات PDF و Word و Excel في قاعدة معرفة خاصة، واسترجاع المقاطع المناسبة لكل سؤال ضمن نطاق قسم المستخدم، وتوليد إجابات موثّقة بالمصادر بالعربية أو الإنجليزية مع عرض متدفق.",
+        fr: "Génération augmentée par récupération sur les documents importés : ingestion et indexation des PDF, Word et Excel dans une base privée, récupération des passages pertinents dans le périmètre du département de l'utilisateur, et réponses sourcées en arabe ou en anglais, en streaming.",
+      },
+      outcome: {
+        en: "Teams get answers from their own documents in seconds, with citations they can check, in Arabic or English.",
+        ar: "تحصل الفرق على إجابات من مستنداتها خلال ثوانٍ، مع مصادر يمكن التحقق منها، بالعربية أو الإنجليزية.",
+        fr: "Les équipes obtiennent en quelques secondes des réponses issues de leurs documents, avec des sources vérifiables, en arabe ou en anglais.",
+      },
+      // TODO(bayan): add real numbers, e.g. documents indexed, organizations onboarded, answer latency, retrieval accuracy.
+    },
+    thumbnail: "/projects/ijabah/cover.webp",
+    images: ["/projects/ijabah/cover.webp"],
+    techStack: ["RAG", "LLM", "Embeddings", "Vector Search", "React", "Redux Toolkit", "i18next", "Azure"],
+    category: "ai",
+    featured: true,
+    liveUrl: "https://www.ijabah.om",
+    githubUrl: "",
+    status: "live",
+    startDate: "2025-04",
+    endDate: null,
+    highlights: [
+      "RAG over company documents: PDF, Word, and Excel ingested into a private knowledge base",
+      "Grounded answers with source citations, designed to avoid hallucinations",
+      "Native Arabic and English chat with full RTL layout, built for GCC businesses",
+      "Enterprise controls: role-based access, department isolation, audit trails",
+      "Streaming responses and voice input with transcription",
+    ],
+    highlightsAr: [
+      "RAG فوق مستندات الشركة: استيعاب PDF و Word و Excel في قاعدة معرفة خاصة",
+      "إجابات مرتكزة على المصادر مع ذكرها، لتجنب الهلوسة",
+      "محادثة عربية وإنجليزية مع واجهة RTL كاملة، مصممة لشركات الخليج",
+      "ضوابط مؤسسية: صلاحيات حسب الدور، عزل الأقسام، سجلات تدقيق",
+      "ردود متدفقة وإدخال صوتي مع تحويل الكلام لنص",
+    ],
+    highlightsFr: [
+      "RAG sur les documents de l'entreprise : PDF, Word et Excel dans une base privée",
+      "Réponses ancrées et sourcées, pensées pour éviter les hallucinations",
+      "Chat natif arabe et anglais avec RTL complet, pour les entreprises du Golfe",
+      "Contrôles entreprise : accès par rôle, isolation par département, audit",
+      "Réponses en streaming et saisie vocale avec transcription",
+    ],
+  },
+  {
     id: "10",
     slug: "ucas-help-center",
     title: "UCAS Student Digital Services Center",

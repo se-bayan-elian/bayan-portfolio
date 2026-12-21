@@ -56,12 +56,12 @@ export const projects: Project[] = [
     descriptionFr:
       "Assistant RAG pour les entreprises du Golfe — les équipes importent leurs documents et posent leurs questions en arabe ou en anglais, avec des réponses sourcées issues de leur propre base de connaissances.",
     longDescription:
-      "Ijabah (ijabah.om) is an AI document-intelligence platform for GCC and MENA businesses — “AI that knows your business.” Companies upload PDFs, Word files, and Excel sheets; Ijabah indexes them into a private knowledge base, and employees chat with it in natural Arabic or English to get precise answers with source citations instead of digging through files.\n\nThe product is built for enterprise use: role-based access (super admin, admin, employee), department isolation so each team only queries its own documents, audit trails, document versioning, streaming responses, voice input with transcription, and a full RTL Arabic experience.\n\nI worked on the retrieval-augmented generation (RAG) side of the platform — turning uploaded business documents into a searchable knowledge base and grounding the assistant's answers in them with citations — alongside the application features around chat, documents, and roles.",
+      "Ijabah (ijabah.om) is an AI document-intelligence platform for GCC and MENA businesses — “AI that knows your business.” Companies upload PDFs, Word files, and Excel sheets; Ijabah indexes them into a private knowledge base, and employees chat with it in natural Arabic or English to get precise answers with source citations instead of digging through files.\n\nThe product is built for enterprise use: role-based access (super admin, admin, employee), department isolation so each team only queries its own documents, audit trails, document versioning, streaming responses, voice input with transcription, and a full RTL Arabic experience.\n\nI worked on the retrieval-augmented generation (RAG) side of the platform — turning uploaded business documents into a searchable knowledge base and grounding the assistant's answers in them with citations — alongside the application features around chat, documents, and roles.\n\nThe architecture splits into a Node.js/Express backend for the application, auth, roles, and documents, and a Python AI service for ingestion, retrieval, and generation. The language model is self-hosted rather than called through a third-party API, so client documents and questions stay inside the company's environment.",
     longDescriptionAr:
-      "إجابة (ijabah.om) منصة ذكاء اصطناعي لفهم المستندات موجّهة لشركات الخليج والشرق الأوسط — «ذكاء اصطناعي يعرف عملك». ترفع الشركات ملفات PDF و Word و Excel، فتفهرسها إجابة في قاعدة معرفة خاصة، ويتحدث الموظفون معها بالعربية أو الإنجليزية ليحصلوا على إجابات دقيقة مع ذكر المصادر بدلاً من البحث في الملفات.\n\nالمنتج مبني للمؤسسات: صلاحيات حسب الدور (مدير عام، مدير، موظف)، عزل الأقسام بحيث يستعلم كل فريق من مستنداته فقط، سجلات تدقيق، إصدارات للمستندات، ردود متدفقة، إدخال صوتي مع تحويل الكلام لنص، وتجربة عربية كاملة من اليمين لليسار.\n\nعملت على جانب التوليد المعزّز بالاسترجاع (RAG) في المنصة — تحويل مستندات الشركات المرفوعة إلى قاعدة معرفة قابلة للبحث وربط إجابات المساعد بها مع ذكر المصادر — إلى جانب ميزات التطبيق المتعلقة بالمحادثة والمستندات والصلاحيات.",
+      "إجابة (ijabah.om) منصة ذكاء اصطناعي لفهم المستندات موجّهة لشركات الخليج والشرق الأوسط — «ذكاء اصطناعي يعرف عملك». ترفع الشركات ملفات PDF و Word و Excel، فتفهرسها إجابة في قاعدة معرفة خاصة، ويتحدث الموظفون معها بالعربية أو الإنجليزية ليحصلوا على إجابات دقيقة مع ذكر المصادر بدلاً من البحث في الملفات.\n\nالمنتج مبني للمؤسسات: صلاحيات حسب الدور (مدير عام، مدير، موظف)، عزل الأقسام بحيث يستعلم كل فريق من مستنداته فقط، سجلات تدقيق، إصدارات للمستندات، ردود متدفقة، إدخال صوتي مع تحويل الكلام لنص، وتجربة عربية كاملة من اليمين لليسار.\n\nعملت على جانب التوليد المعزّز بالاسترجاع (RAG) في المنصة — تحويل مستندات الشركات المرفوعة إلى قاعدة معرفة قابلة للبحث وربط إجابات المساعد بها مع ذكر المصادر — إلى جانب ميزات التطبيق المتعلقة بالمحادثة والمستندات والصلاحيات.\n\nتنقسم البنية إلى خادم Node.js/Express للتطبيق والمصادقة والصلاحيات والمستندات، وخدمة ذكاء اصطناعي بلغة Python للاستيعاب والاسترجاع والتوليد. النموذج اللغوي مستضاف محلياً بدلاً من استدعائه عبر API خارجي، فتبقى مستندات العملاء وأسئلتهم داخل بيئة الشركة.",
     longDescriptionFr:
-      "Ijabah (ijabah.om) est une plateforme IA d'intelligence documentaire pour les entreprises du Golfe et de la région MENA — « une IA qui connaît votre activité ». Les entreprises importent PDF, Word et Excel ; Ijabah les indexe dans une base de connaissances privée, et les employés l'interrogent en arabe ou en anglais pour obtenir des réponses précises et sourcées.\n\nConçu pour l'entreprise : accès par rôle (super admin, admin, employé), isolation par département, journaux d'audit, versions de documents, réponses en streaming, saisie vocale avec transcription et expérience arabe RTL complète.\n\nJ'ai travaillé sur la partie génération augmentée par récupération (RAG) — transformer les documents importés en base de connaissances interrogeable et ancrer les réponses de l'assistant dans ces sources, citations à l'appui — ainsi que sur les fonctionnalités de chat, de documents et de rôles.",
-    // TODO(bayan): confirm role wording, dates, and the exact RAG stack (LLM, embeddings, vector store, chunking) so the case study can name them.
+      "Ijabah (ijabah.om) est une plateforme IA d'intelligence documentaire pour les entreprises du Golfe et de la région MENA — « une IA qui connaît votre activité ». Les entreprises importent PDF, Word et Excel ; Ijabah les indexe dans une base de connaissances privée, et les employés l'interrogent en arabe ou en anglais pour obtenir des réponses précises et sourcées.\n\nConçu pour l'entreprise : accès par rôle (super admin, admin, employé), isolation par département, journaux d'audit, versions de documents, réponses en streaming, saisie vocale avec transcription et expérience arabe RTL complète.\n\nJ'ai travaillé sur la partie génération augmentée par récupération (RAG) — transformer les documents importés en base de connaissances interrogeable et ancrer les réponses de l'assistant dans ces sources, citations à l'appui — ainsi que sur les fonctionnalités de chat, de documents et de rôles.\n\nL'architecture sépare un backend Node.js/Express (application, authentification, rôles, documents) d'un service IA en Python (ingestion, récupération, génération). Le modèle de langage est auto-hébergé plutôt qu'appelé via une API tierce : les documents et questions des clients restent dans l'environnement de l'entreprise.",
+    // TODO(bayan): confirm role wording and dates; name the local model, embedding model and vector store if you want them shown.
     caseStudy: {
       role: {
         en: "Engineer on the RAG pipeline and the application features around it.",
@@ -74,9 +74,9 @@ export const projects: Project[] = [
         fr: "Le savoir de l'entreprise est éparpillé dans des PDF, fichiers Word et tableurs, souvent en arabe. Un chatbot générique n'est pas fiable : les réponses doivent venir des documents de l'entreprise, citer leur source et respecter les droits d'accès.",
       },
       approach: {
-        en: "Built retrieval-augmented generation over uploaded documents: ingest and index PDF, Word and Excel files into a private knowledge base, retrieve the relevant passages per question within the user's department scope, and generate grounded, cited answers in Arabic or English with streaming output.",
-        ar: "بناء توليد معزّز بالاسترجاع فوق المستندات المرفوعة: استيعاب وفهرسة ملفات PDF و Word و Excel في قاعدة معرفة خاصة، واسترجاع المقاطع المناسبة لكل سؤال ضمن نطاق قسم المستخدم، وتوليد إجابات موثّقة بالمصادر بالعربية أو الإنجليزية مع عرض متدفق.",
-        fr: "Génération augmentée par récupération sur les documents importés : ingestion et indexation des PDF, Word et Excel dans une base privée, récupération des passages pertinents dans le périmètre du département de l'utilisateur, et réponses sourcées en arabe ou en anglais, en streaming.",
+        en: "Built retrieval-augmented generation over uploaded documents: ingest and index PDF, Word and Excel files into a private knowledge base, retrieve the relevant passages per question within the user's department scope, and generate grounded, cited answers in Arabic or English with streaming output. The AI runs as a Python service behind a Node.js/Express API, on a self-hosted model so client data never goes to an outside AI provider.",
+        ar: "بناء توليد معزّز بالاسترجاع فوق المستندات المرفوعة: استيعاب وفهرسة ملفات PDF و Word و Excel في قاعدة معرفة خاصة، واسترجاع المقاطع المناسبة لكل سؤال ضمن نطاق قسم المستخدم، وتوليد إجابات موثّقة بالمصادر بالعربية أو الإنجليزية مع عرض متدفق. يعمل الذكاء الاصطناعي كخدمة Python خلف واجهة Node.js/Express، على نموذج مستضاف محلياً فلا تخرج بيانات العملاء إلى أي مزود ذكاء اصطناعي خارجي.",
+        fr: "Génération augmentée par récupération sur les documents importés : ingestion et indexation des PDF, Word et Excel dans une base privée, récupération des passages pertinents dans le périmètre du département de l'utilisateur, et réponses sourcées en arabe ou en anglais, en streaming. L'IA tourne comme service Python derrière une API Node.js/Express, sur un modèle auto-hébergé : les données clients ne partent jamais chez un fournisseur d'IA externe.",
       },
       outcome: {
         en: "Teams get answers from their own documents in seconds, with citations they can check, in Arabic or English.",
@@ -87,7 +87,7 @@ export const projects: Project[] = [
     },
     thumbnail: "/projects/ijabah/cover.webp",
     images: ["/projects/ijabah/cover.webp"],
-    techStack: ["RAG", "LLM", "Embeddings", "Vector Search", "React", "Redux Toolkit", "i18next", "Azure"],
+    techStack: ["Python", "RAG", "Self-hosted LLM", "Embeddings", "Vector Search", "Node.js", "Express", "React", "Redux Toolkit", "Azure"],
     category: "ai",
     featured: true,
     liveUrl: "https://www.ijabah.om",
@@ -101,6 +101,8 @@ export const projects: Project[] = [
       "Native Arabic and English chat with full RTL layout, built for GCC businesses",
       "Enterprise controls: role-based access, department isolation, audit trails",
       "Streaming responses and voice input with transcription",
+      "Self-hosted language model: client data never leaves the company's environment",
+      "Python AI service behind a Node.js/Express backend",
     ],
     highlightsAr: [
       "RAG فوق مستندات الشركة: استيعاب PDF و Word و Excel في قاعدة معرفة خاصة",
@@ -108,6 +110,8 @@ export const projects: Project[] = [
       "محادثة عربية وإنجليزية مع واجهة RTL كاملة، مصممة لشركات الخليج",
       "ضوابط مؤسسية: صلاحيات حسب الدور، عزل الأقسام، سجلات تدقيق",
       "ردود متدفقة وإدخال صوتي مع تحويل الكلام لنص",
+      "نموذج لغوي مستضاف محلياً: بيانات العملاء لا تغادر بيئة الشركة",
+      "خدمة ذكاء اصطناعي بـ Python خلف خادم Node.js/Express",
     ],
     highlightsFr: [
       "RAG sur les documents de l'entreprise : PDF, Word et Excel dans une base privée",
@@ -115,6 +119,8 @@ export const projects: Project[] = [
       "Chat natif arabe et anglais avec RTL complet, pour les entreprises du Golfe",
       "Contrôles entreprise : accès par rôle, isolation par département, audit",
       "Réponses en streaming et saisie vocale avec transcription",
+      "Modèle de langage auto-hébergé : les données clients restent chez l'entreprise",
+      "Service IA en Python derrière un backend Node.js/Express",
     ],
   },
   {
